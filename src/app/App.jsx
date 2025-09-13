@@ -1,12 +1,10 @@
 import React from "react";
-import ImageColorPicker from "./ImageColorPicker";
+import { ImagesPage } from "@/pages/image";
+import "./styles/main.css";
+import "./styles/antd.css";
 
 const App = () => {
-  return (
-    <div>
-      <ImageColorPicker />
-    </div>
-  );
+  return <ImagesPage />;
 };
 
 export default App;
