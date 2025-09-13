@@ -1,0 +1,52 @@
+{
+  "lang": "ru-RU",
+  "name": "Image Maker",
+  "short_name": "Image Maker",
+  "description": "Для быстрого запуска установите прогрессивное веб-приложение на рабочий стол компьютера или телефона.",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/logos/logo32.png",
+      "type": "image/x-icon",
+      "sizes": "32x32"
+    },
+    {
+      "src": "/logos/logo48.png",
+      "type": "image/x-icon",
+      "sizes": "48x48"
+    },
+    {
+      "src": "/logos/logo64.png",
+      "type": "image/x-icon",
+      "sizes": "64x64"
+    },
+    {
+      "src": "/logos/logo72.png",
+      "type": "image/x-icon",
+      "sizes": "72x72"
+    },
+    {
+      "src": "/logos/logo96.png",
+      "type": "image/x-icon",
+      "sizes": "96x96"
+    },
+    {
+      "src": "/logos/logo128.png",
+      "type": "image/png",
+      "sizes": "128x128"
+    },
+    {
+      "src": "/logos/logo256.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    },
+    {
+      "src": "/logos/logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

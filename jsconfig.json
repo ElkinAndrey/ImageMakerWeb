@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] },
+    "jsx": "react",
+    "module": "es2022",
+    "target": "es2022",
+    "moduleResolution": "node",
+    "types": ["jest"]
+  },
+  "exclude": ["node_modules"]
+}
