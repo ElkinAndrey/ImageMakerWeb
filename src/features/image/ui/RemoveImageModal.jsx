@@ -10,7 +10,7 @@ function RemoveImageModal({ open, onCancel, item }) {
       centered
       open={open}
       onCancel={onCancel}
-      width={{ xs: "90%", sm: "80%", md: "70%", lg: "60%", xl: "50%", xxl: "40%" }}
+      width={{ xs: "90%", sm: "80%", md: "70%", lg: "50%", xl: "40%", xxl: "30%" }}
       footer={[
         <Button key="back" onClick={onCancel}>
           Закрыть
