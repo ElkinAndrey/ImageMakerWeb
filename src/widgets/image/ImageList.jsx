@@ -1,7 +1,9 @@
 import { ImageCard } from "@/entities/image";
+import { PathWeb } from "@/shared/configs";
 import { EditOutlined, DeleteOutlined, CopyOutlined } from "@ant-design/icons";
 import { List, Space, Button, theme } from "antd";
 import React from "react";
+import { Link } from "react-router-dom";
 
 const images = [
   {
@@ -91,13 +93,15 @@ function ImageList() {
     <List
       grid={{ gutter: token.paddingXS, xs: 1, sm: 2, md: 2, lg: 3, xl: 3, xxl: 4 }}
       dataSource={images}
-      renderItem={(image) => (
+      renderItem={(item) => (
         <List.Item>
           <ImageCard
-            item={image}
+            item={item}
             extra={
               <Space>
-                <Button size="small" icon={<EditOutlined />} />
+                <Link to={PathWeb.image(item.id)}>
+                  <Button size="small" icon={<EditOutlined />} />
+                </Link>
                 <Button size="small" icon={<DeleteOutlined />} />
               </Space>
             }

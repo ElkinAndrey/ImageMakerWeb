@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { getTextFromImageWorker } from "@/features/imageConvert";
+import { getTextFromImageWorker } from "@/features/image";
 
 const ImageColorPicker = () => {
   const [text, setText] = useState("");
