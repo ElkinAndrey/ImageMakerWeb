@@ -1,8 +1,15 @@
 import React from "react";
 import { Button, Modal } from "antd";
+import { useAppDispatch } from "@/shared/libs";
+import { ImagesActions } from "@/entities/image";
 
 function RemoveImageModal({ open, onCancel, item }) {
-  const handler = () => {};
+  const dispatch = useAppDispatch();
+
+  const handler = async () => {
+    await dispatch(ImagesActions.remove(item.id));
+    onCancel();
+  };
 
   return (
     <Modal

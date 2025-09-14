@@ -1,96 +1,17 @@
-import { ImageCard } from "@/entities/image";
+import { ImageCard, ImagesSelector } from "@/entities/image";
 import { RemoveImageModal } from "@/features/image";
 import { PathWeb } from "@/shared/configs";
 import { useChoose } from "@/shared/utils";
 import { EditOutlined, DeleteOutlined, CopyOutlined } from "@ant-design/icons";
-import { List, Space, Button, theme } from "antd";
+import { List, Space, Button, theme, Empty } from "antd";
 import React from "react";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-
-const images = [
-  {
-    id: 1,
-    name: "Горный пейзаж",
-    date: "2024-01-15",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 2,
-    name: "Морское побережье",
-    date: "2024-01-14",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 3,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 4,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 5,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 6,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 7,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 8,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 9,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 10,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 11,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 12,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-  {
-    id: 13,
-    name: "Лесная тропа",
-    date: "2024-01-13",
-    url: "https://i.pinimg.com/originals/db/69/12/db6912335b7a94360cb073c7082d3754.jpg",
-  },
-];
 
 function ImageList() {
   const { token } = theme.useToken();
   const [openRemove, cancelRemove, itemRemove, chooseRemove] = useChoose();
+  const images = useSelector(ImagesSelector.items());
 
   return (
     <React.Fragment>
@@ -98,6 +19,7 @@ function ImageList() {
       <List
         grid={{ gutter: token.paddingXS, xs: 1, sm: 2, md: 2, lg: 3, xl: 3, xxl: 4 }}
         dataSource={images}
+        locale={{ emptyText: <Empty description="Список картинок пуст" /> }}
         renderItem={(item) => (
           <List.Item>
             <ImageCard

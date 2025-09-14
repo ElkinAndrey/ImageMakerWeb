@@ -2,50 +2,66 @@ const symbolHeight = 4; // В символе ⣿ 4 строки
 const symbolWidth = 2; // В символе ⣿ 2 столбца
 
 class ConvertImage {
-  #file = null;
-  #height = 0;
-  #width = 0;
+  #src = null;
+  #height = null;
+  #width = null;
   #pixels = null;
   #isInverse = false;
+  #contrast = 50;
 
-  constructor(file) {
-    this.#file = file;
+  constructor(src) {
+    this.#src = src;
   }
 
   /**
    * Инвертировать цвета изображения
-   * @param {Boolean} value Целое число
+   * @param {Boolean} value true или false
    */
   set isInverse(value) {
     this.#isInverse = value;
   }
 
-  #setFile(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        if (!(e.target.result instanceof ArrayBuffer)) {
-          const response = await fetch(e.target.result);
-          const blob = await response.blob();
-          const imageBitmap = await createImageBitmap(blob);
-          const canvas = new OffscreenCanvas(imageBitmap.width, imageBitmap.height);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(imageBitmap, 0, 0);
-          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const pixels = imageData.data;
-          this.#height = canvas.height;
-          this.#width = canvas.width;
-          this.#pixels = pixels;
-          resolve();
-        } else {
-          reject(new Error("ArrayBuffer not supported"));
-        }
-      };
-      reader.onerror = () => {
-        reject(new Error("File reading failed"));
-      };
-      reader.readAsDataURL(file);
-    });
+  /**
+   * Контрастность
+   * @param {Number} value Целое число от 0 до 100
+   */
+  set contrast(value) {
+    this.#contrast = value;
+  }
+
+  /**
+   * Высота
+   * @param {Number} value Целое число больше 0
+   */
+  set height(value) {
+    this.#height = value;
+  }
+
+  /**
+   * Ширина
+   * @param {Number} value Целое число больше 0
+   */
+  set width(value) {
+    this.#width = value;
+  }
+
+  async #setFile(src) {
+    const response = await fetch(src);
+    const blob = await response.blob();
+    const imageBitmap = await createImageBitmap(blob);
+    const originWidth = imageBitmap.width;
+    const originHeight = imageBitmap.height;
+    this.#width ??= originWidth;
+    this.#height ??= originHeight;
+    if (this.#width > 0 && this.#height > 0) {
+      const canvas = new OffscreenCanvas(this.#width, this.#height);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imageBitmap, 0, 0, originWidth, originHeight, 0, 0, this.#width, this.#height);
+      const imageData = ctx.getImageData(0, 0, this.#width, this.#height);
+      this.#pixels = imageData.data;
+    } else {
+      this.#pixels = [];
+    }
   }
 
   #getPixel(x, y) {
@@ -106,7 +122,7 @@ class ConvertImage {
       // Алгоритм преобразования картинки в однобитовую
       for (let y = 0; y < this.#width; y++) {
         const newPixel = prev[y] > 128 ? 255 : 0;
-        const error = prev[y] - newPixel - 128;
+        const error = prev[y] - newPixel + ((this.#contrast - 50) / 100) * 512;
         prev[y] = newPixel;
         if (y > 0) cour[y - 1] = this.#round(cour[y - 1] + (error * 3) / 16);
         cour[y] = this.#round(cour[y] + (error * 5) / 16);
@@ -141,7 +157,7 @@ class ConvertImage {
   }
 
   async getValue() {
-    await this.#setFile(this.#file);
+    await this.#setFile(this.#src);
     return new Promise((resolve, reject) => {
       try {
         const str = this.#getText();

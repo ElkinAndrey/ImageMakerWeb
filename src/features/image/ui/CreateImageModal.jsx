@@ -1,71 +1,73 @@
 import React, { useState } from "react";
-import { Modal, Button, Upload, Space, Typography, message, Flex, Image } from "antd";
+import { Modal, Button, Upload, Space, Typography, notification, Flex, Image } from "antd";
 import { UploadOutlined, DeleteOutlined } from "@ant-design/icons";
+import { ImagesActions } from "@/entities/image";
+import { useAppDispatch } from "@/shared/libs";
+import { useNavigate } from "react-router-dom";
+import { PathWeb } from "@/shared/configs";
 
 const ImageUploadModal = ({ open, onCancel }) => {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewImage, setPreviewImage] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const handleCancel = () => {
+  const cancel = () => {
+    if (!loading) return;
     onCancel(false);
     setSelectedFile(null);
     setPreviewImage(null);
   };
 
-  const handleAdd = () => {
+  const add = async () => {
     if (!selectedFile) {
-      message.warning("Пожалуйста, выберите файл для загрузки");
+      notification.error({ message: "Пожалуйста, выберите файл для загрузки" });
       return;
     }
-
-    message.success("Картинка успешно добавлена!");
-    console.log("Выбранный файл:", selectedFile);
-
-    handleCancel();
+    setLoading(true);
+    const image = await dispatch(ImagesActions.create(selectedFile));
+    setLoading(false);
+    if (image) {
+      navigate(PathWeb.image(image.id));
+      cancel();
+    }
   };
 
-  const beforeUpload = (file) => {
+  const upload = (file) => {
     const isImage = file.type.startsWith("image/");
     if (!isImage) {
-      message.error("Вы можете загружать только изображения!");
+      notification.error({ message: "Вы можете загружать только изображения!" });
       return Upload.LIST_IGNORE;
     }
-
-    setSelectedFile(file);
-
     const reader = new FileReader();
     reader.onload = (e) => {
+      setSelectedFile(file);
       setPreviewImage(e.target.result);
     };
     reader.readAsDataURL(file);
-
     return false;
   };
 
-  const handleRemove = () => {
+  const remove = () => {
     setSelectedFile(null);
     setPreviewImage(null);
   };
 
-  const uploadProps = {
-    beforeUpload,
-    showUploadList: false,
-    accept: "image/*",
-    maxCount: 1,
-  };
+  const uploadProps = { beforeUpload: upload, showUploadList: false, accept: "image/*", maxCount: 1 };
 
   return (
     <Modal
       title="Добавить картинку"
       centered
       open={open}
-      onCancel={onCancel}
+      onCancel={cancel}
       width={{ xs: "90%", sm: "80%", md: "70%", lg: "50%", xl: "40%", xxl: "30%" }}
       footer={[
-        <Button key="cancel" onClick={handleCancel}>
+        <Button key="cancel" onClick={cancel}>
           Отмена
         </Button>,
-        <Button key="submit" type="primary" onClick={handleAdd} disabled={!selectedFile}>
+        <Button key="submit" type="primary" onClick={add} disabled={!selectedFile} loading={loading}>
           Добавить
         </Button>,
       ]}
@@ -76,7 +78,7 @@ const ImageUploadModal = ({ open, onCancel }) => {
             <Button icon={<UploadOutlined />}>Выбрать файл</Button>
           </Upload>
           {selectedFile && (
-            <Button icon={<DeleteOutlined />} onClick={handleRemove} danger>
+            <Button icon={<DeleteOutlined />} onClick={remove} danger>
               Очистить
             </Button>
           )}
