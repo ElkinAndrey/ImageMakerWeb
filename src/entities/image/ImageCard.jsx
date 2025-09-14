@@ -9,7 +9,7 @@ function ImageCard({ item, extra = null, children = null }) {
         <div style={{ height: "200px", overflow: "hidden" }}>
           <Image
             src={item.url}
-            alt={item.title}
+            alt={item.name}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
             preview={{ src: item.url }}
           />
@@ -19,7 +19,7 @@ function ImageCard({ item, extra = null, children = null }) {
       <Flex vertical gap="small">
         <Flex align="center" justify="space-between">
           <Flex vertical>
-            <Typography.Text strong>{item.title}</Typography.Text>
+            <Typography.Text strong>{item.name}</Typography.Text>
             <Typography.Text type="secondary">{item.date}</Typography.Text>
           </Flex>
           <Space>{extra}</Space>
